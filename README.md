@@ -19,7 +19,47 @@ While building this end-to-end data warehouse project (guided by the *Data With 
   
 ---
 
+---
 
+## 🎓 Key Concepts Learned
+
+### Data Warehousing
+| Concept | What I applied |
+|---|---|
+| **Medallion Architecture** | Organized data into Bronze (raw), Silver (clean), and Gold (business-ready) layers |
+| **ETL Pipelines** | Extracted CSV data, transformed it in Silver, and loaded it with T-SQL stored procedures |
+| **Star Schema** | Modeled `fact_sales` with `dim_customers` and `dim_products` |
+| **Surrogate Keys** | Generated dimension keys with `ROW_NUMBER()` and linked them to the fact table |
+| **Data Integration** | Merged overlapping CRM and ERP data (e.g. gender), using CRM as the master source |
+
+### Data Cleansing (Silver Layer)
+| Technique | Use case |
+|---|---|
+| `TRIM()`, `REPLACE()` | Removed unwanted spaces and dashes from keys |
+| `SUBSTRING()` | Split composite product keys into category and product IDs |
+| `CASE WHEN` | Standardized values (`'DE'` to `'Germany'`, `'US'` to `'United States'`) |
+| `COALESCE()` / `NULLIF()` | Handled NULLs and empty strings with defaults like `'n/a'` |
+| Deduplication | Kept the latest record per customer with `ROW_NUMBER()` |
+
+### Advanced SQL
+| Feature | Where used |
+|---|---|
+| **Window functions** | `ROW_NUMBER() OVER (...)` for surrogate keys and deduplication |
+| **Joins** | `LEFT JOIN` across CRM and ERP tables to build dimensions |
+| **Views** | Gold layer dimensions and facts as reusable, always-current views |
+| **Stored procedures** | Repeatable Bronze and Silver loads with `TRUNCATE` + `INSERT` |
+| **CTEs and subqueries** | Filtering on calculated columns and validation logic |
+
+### Data Quality and Validation
+| Check | Purpose |
+|---|---|
+| **Null and duplicate checks** | Verified primary keys are unique and not null |
+| **Unwanted spaces check** | Confirmed text columns are trimmed |
+| **Standardization check** | Reviewed `DISTINCT` values of low-cardinality columns |
+| **Referential integrity** | Used `LEFT JOIN ... IS NULL` / `NOT EXISTS` to find fact rows with no matching dimension row |
+| **Business rule checks** | Validated dates (order date before ship date) and sales = quantity × price |
+
+---
 ## 📖 Project Overview
 
 In this project, I:
