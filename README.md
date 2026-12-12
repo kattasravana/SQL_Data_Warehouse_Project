@@ -99,6 +99,3 @@ SQL_Data_Warehouse_Project/
 
 ---
 
-## 🛡️ License
-
-This project is licensed under the [MIT License](LICENSE). Inspired by the [Data With Baraa SQL Data Warehouse Project](https://github.com/DataWithBaraa/sql-data-warehouse-project).
