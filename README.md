@@ -6,6 +6,19 @@ Building a modern data warehouse in SQL Server from two source systems—a **CRM
 
 ---
 
+## 🧠 Key Concepts & Skills Learned
+
+While building this end-to-end data warehouse project (guided by the *Data With Baraa* SQL Data Warehouse curriculum), I applied the following core data engineering and SQL concepts:
+
+- **Medallion Architecture:** Implemented a multi-hop data architecture separating raw ingestion (**Bronze**), cleansed/standardized tables (**Silver**), and business-ready analytical views (**Gold**).
+- **ETL & Stored Procedures:** Built automated T-SQL stored procedures using `TRUNCATE` and `BULK INSERT` to ingest and transform CSV datasets from CRM and ERP source systems.
+- **Data Cleansing & Normalization:** Resolved duplicate records, handled missing (`NULL`) values, standardized inconsistent text/date formats, and mapped raw codes into readable business attributes.
+- **Dimensional Modeling (Star Schema):** Modeled business entities into **Fact** and **Dimension** views (`fact_sales`, `dim_customers`, `dim_products`) with surrogate keys for BI and analytics readiness.
+- **Data Integration:** Unified customer and product records across separate CRM and ERP sources using SQL joins and business logic rules.
+- **Data Quality & Testing:** Developed validation scripts in the `tests/` directory to check for primary key integrity, unwanted spaces, invalid date ranges, and cross-layer consistency.
+  
+---
+
 ## 🏗️ Data Architecture
 
 The data architecture for this project follows the **Medallion Architecture** with **Bronze**, **Silver**, and **Gold** layers:
